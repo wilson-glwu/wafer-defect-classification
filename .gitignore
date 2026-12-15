@@ -1,0 +1,55 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dataset
+data/
+datasets/
+*.pkl
+*.npz
+*.parquet
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Training outputs
+outputs/
+runs/
+checkpoints/
+wandb/
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# API keys and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+kaggle.json
+*.key
+*.pem
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
