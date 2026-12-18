@@ -67,3 +67,6 @@ Thumbs.db
 *.pfx
 .envrc
 *.local
+
+/docs/REPRODUCIBILITY.md
+/notebooks/00.ipynb

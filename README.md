@@ -113,15 +113,28 @@ Loc and `none` recovered 10 and 24 correct predictions respectively. Edge-Loc, E
 
 ## 9. Repository Structure
 
-| Location | Purpose |
+```text
+.
+├── README.md
+├── requirements.txt
+├── notebooks/       # Tasks 001–008
+├── src/             # Data pipeline, models and Grad-CAM
+├── tests/           # Synthetic checks
+└── docs/
+    ├── figures/
+    ├── results/
+    └── REPRODUCIBILITY.md
+```
+
+| Task | Research workflow |
 |---|---|
-| [01](notebooks/01_data_exploration.ipynb) → [02](notebooks/02_dataset_dataloader.ipynb) → [03](notebooks/03_cnn_model.ipynb) | Explore labels, verify lot separation and inspect a synthetic forward pass. Expect 172,950 labeled rows, disjoint lots and logits of shape (64, 9). |
-| [04](notebooks/04_model_training.ipynb) → [05](notebooks/05_model_evaluation.ipynb) | Baseline training and historical test analysis. Skip 05 for validation-only work. |
-| [06](notebooks/06_class_imbalance.ipynb) → [07](notebooks/07_resnet.ipynb) | CNN ablations and residual networks. Review training flags and existing checkpoint guards before running individual experiments. |
-| [08](notebooks/08_gradcam.ipynb) | Grad-CAM, threshold analysis, geometry, hybrid models, EfficientNet-B0 and final comparisons. |
-| [src](src/) · [tests](tests/) | Reusable preprocessing, models, diagnostics and synthetic checks. |
-| [Figures](docs/figures/) · [Results](docs/results/) | Public plots and aggregate CSV evidence; no dataset or weights required to inspect them. |
+| [001](notebooks/01_data_exploration.ipynb) | Inspect wafer maps, labels and class frequencies. |
+| [002](notebooks/02_dataset_dataloader.ipynb) | Split by lot and build two-channel inputs. |
+| [003](notebooks/03_cnn_model.ipynb) | Define the CNN and verify its output shape. |
+| [004](notebooks/04_model_training.ipynb) | Train the baseline and select a checkpoint. |
+| [005](notebooks/05_model_evaluation.ipynb) | Review the historical baseline test evaluation. |
+| [006](notebooks/06_class_imbalance.ipynb) | Compare loss functions, sampling and augmentation. |
+| [007](notebooks/07_resnet.ipynb) | Compare completed CNN and ResNet18 experiments. |
+| [008](notebooks/08_gradcam.ipynb) | Analyze Scratch errors, compare architectures and evaluate decision rules. |
 
-**Reproduction path.** Do not use Run All: some cells train models or write local files. In a fresh research checkout, generate baseline and ablation artifacts in 04 and 06, then the ResNet runs in 07. In 08, run 008.1 before 008.7 for sequential ResNet predictions. For EfficientNet, 008.11.5 starts training; with a checkpoint use 008.11.1 then 008.11.6–8 instead.
-
-With local artifacts present, restart the kernel and run **Final.1–Final.5** only. Expect `3 historical confusion matrices matched` and 57 reassigned predictions. Missing files indicate that local checkpoints, training histories, comparison tables or probability caches are absent. The CNN cache can be rebuilt from its checkpoint and the dataset. The public CSVs support review, not a turnkey rerun of private artifacts.
+Browse the [figures](docs/figures/) and [results](docs/results/) or see the [reproducibility guide](docs/REPRODUCIBILITY.md) for execution order, checkpoints and expected outputs.
