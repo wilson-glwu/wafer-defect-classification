@@ -1,4 +1,5 @@
-﻿filelock==4.2.4
+--extra-index-url https://download.pytorch.org/whl/cu132
+filelock==4.2.4
 fsspec==2026.9.0
 Jinja2==3.1.6
 MarkupSafe==3.0.3
@@ -11,3 +12,14 @@ sympy==1.14.0
 torch==2.15.0+cu132
 torchvision==0.29.2+cu132
 typing_extensions==4.16.0
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.10.0
+scipy==1.18.1
+ipykernel==7.4.0
+ipython==9.19.1
+nbformat==5.11.1
+notebook==7.7.0
+# Test runner; absent from the experiment environment
+pytest

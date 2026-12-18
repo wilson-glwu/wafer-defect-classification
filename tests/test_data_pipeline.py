@@ -26,7 +26,8 @@ def test_label_cleaning_and_encoding():
     assert clean_label(np.array([None], dtype=object)) is None
     labeled = prepare_labeled_dataframe(make_dataframe())
     assert len(labeled) == 36
-    assert labeled["label_id"].tolist()[:9] == list(range(9))
+    # The fixture emits four consecutive wafers per class.
+    assert labeled["label_id"].tolist() == np.repeat(np.arange(9), 4).tolist()
     assert CLASS_TO_IDX["none"] == 8
 
 
@@ -57,7 +58,8 @@ def test_dataset_indexing_and_dataloader_batch_shape():
 
 
 def test_group_split_has_no_lot_overlap_and_all_classes():
-    labeled = prepare_labeled_dataframe(make_dataframe())
+    # A 15% partition of 36 single-wafer lots cannot contain nine classes.
+    labeled = prepare_labeled_dataframe(make_dataframe(rows_per_class=60))
     train, val, test = split_by_lot(labeled)
     train_lots, val_lots, test_lots = (set(frame["lotName"]) for frame in (train, val, test))
     assert train_lots.isdisjoint(val_lots)

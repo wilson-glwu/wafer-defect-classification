@@ -2,6 +2,7 @@ import torch.nn as nn
 
 
 class WaferCNN(nn.Module):
+    """Map two 64 x 64 die masks to nine unnormalized class logits."""
 
     def __init__(self):
         super().__init__()

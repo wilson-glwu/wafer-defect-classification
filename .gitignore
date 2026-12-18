@@ -53,3 +53,17 @@ kaggle.json
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Local research workspace
+/Task008_analysis.zip
+/notebooks/00.ipynb
+/models/
+*.tmp
+*.bak
+*.log
+.cache/
+*.safetensors
+*.pickle
+*.pfx
+.envrc
+*.local

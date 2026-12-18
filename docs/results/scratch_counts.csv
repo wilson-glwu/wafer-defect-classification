@@ -1,0 +1,4 @@
+group,observed,reference,difference
+TP,109,109,0
+FN,36,36,0
+FP,57,57,0

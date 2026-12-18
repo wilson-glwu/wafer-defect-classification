@@ -1,0 +1,10 @@
+True / Predicted,Center,Donut,Edge-Loc,Edge-Ring,Loc,Random,Scratch,Near-full,none
+Center,649,1,1,0,0,0,0,0,32
+Donut,3,88,0,0,10,4,0,0,1
+Edge-Loc,2,0,633,21,17,7,0,0,107
+Edge-Ring,0,0,14,1344,0,1,0,0,18
+Loc,18,8,30,0,451,2,1,0,96
+Random,2,2,2,0,0,113,0,1,1
+Scratch,0,0,4,0,21,1,95,0,24
+Near-full,0,0,0,0,0,3,0,24,0
+none,38,2,45,14,47,6,13,0,22099
