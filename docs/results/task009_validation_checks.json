@@ -1,0 +1,12 @@
+{
+  "all_prediction_counts_25855": true,
+  "scratch_tp_plus_fn_177": true,
+  "confusion_matrix_sums": true,
+  "finite_probabilities": true,
+  "probability_sums_one": true,
+  "resnet_probability_reuse": true,
+  "threshold_fp_not_higher": true,
+  "threshold_fn_not_lower": true,
+  "cnn_baseline_matches_task005": true,
+  "checkpoint_hashes_recorded": true
+}

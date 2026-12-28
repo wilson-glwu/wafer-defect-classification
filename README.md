@@ -24,7 +24,7 @@ A wafer map records where dies fail, not just how many fail. A narrow scratch an
 
 [WM-811K Wafer Map Dataset](https://www.kaggle.com/datasets/qingyi/wm811k-wafer-map) contains 811,457 maps. The pipeline retains **172,950 labeled wafers**. Missing labels are excluded, not assigned to `none`. The fixed class order is Center, Donut, Edge-Loc, Edge-Ring, Loc, Random, Scratch, Near-full and none (IDs 0–8).
 
-![Nine WM-811K classes: green normal dies, red defective dies and gray background](docs/figures/wafer_examples.png)
+![Nine WM-811K classes: green normal dies, red defective dies and gray background](docs/figures/wafer_defect_patterns_selected.png)
 
 [Notebook 01](notebooks/01_data_exploration.ipynb) samples one labeled wafer per class with seed 42. Green marks normal dies, red marks defective dies, and gray marks the area outside the wafer. Both green and red dies belong to the valid mask. The label `none` means no annotated failure pattern, not necessarily zero defective dies.
 
@@ -105,13 +105,43 @@ Loc and `none` recovered 10 and 24 correct predictions respectively. Edge-Loc, E
 4. **Explainability and geometry.** Grad-CAM helped inspect individual errors, but PCA showed similar linearity across correct and incorrect Scratch predictions. Adding RANSAC features to the ResNet score reduced out-of-fold AP from 0.814 to 0.756.
 5. **Decision threshold.** At 0.86, ResNet18 reduced Scratch false positives from 57 to 14 and raised Scratch F1 from 70.10% to 74.80%. The trade-off was 14 additional missed scratches: recall fell from 75.17% to 65.52%.
 
-**Limitations.** Model and threshold selection used the same validation split. Hybrid cross-validation does not remove the effect of prior model selection. Near-full had only 27 validation wafers, so one case changes recall by 3.70 percentage points. Grad-CAM shows associations, not causes. Notebook 05's historical baseline test results are excluded; the selected configuration has no independent test estimate here.
+**Limitations.** Model and threshold selection used the same validation split. Hybrid cross-validation does not remove the effect of prior model selection. Near-full had only 27 validation wafers, so one case changes recall by 3.70 percentage points. Grad-CAM shows associations, not causes. Notebook 05's historical baseline Test evaluation remains part of the project history; the Task 009 Test results and their limitations are documented below.
 
 ### Conclusion
 
 **ResNet18 was the strongest model on this validation split.** The 0.86 threshold is preferable when reducing false alarms is the priority; Argmax caught more scratches. Neither rule achieved both 80% precision and 70% recall, so the choice depends on the relative costs of missed defects and unnecessary inspections.
 
-## 9. Repository Structure
+## 9. Task 009 Final Test Evaluation
+
+Notebook 09 evaluates the existing checkpoints on the fixed lot-grouped Test split: **25,855 wafers**, including **177 Scratch** and **15 Near-full** samples. It does not retrain, resplit, retune a checkpoint or search the threshold. The five configurations are ordered as CNN Baseline + Argmax, CNN Best + Argmax, ResNet18 Best + Argmax, EfficientNet-B0 + Argmax and ResNet18 Best + Threshold 0.86.
+
+| Model | Accuracy | Macro F1 | Scratch Precision | Scratch Recall | Scratch F1 | Scratch AP | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CNN Baseline + Argmax | 96.69% | 75.38% | 56.52% | 7.34% | 13.00% | 0.251 | 13 | 10 | 164 |
+| CNN Best + Argmax | 96.91% | 80.31% | 67.82% | 33.33% | 44.70% | 0.434 | 59 | 28 | 118 |
+| ResNet18 Best + Argmax | **97.73%** | **87.72%** | 74.60% | **79.66%** | **77.05%** | **0.854** | 141 | 48 | 36 |
+| EfficientNet-B0 + Argmax | 97.27% | 86.33% | 58.62% | 76.84% | 66.50% | 0.766 | 136 | 96 | 41 |
+| ResNet18 Best + Threshold 0.86 | 97.71% | 87.36% | **87.79%** | 64.97% | 74.68% | **0.854** | 115 | **16** | 62 |
+
+See the [five-model Test comparison](docs/results/task009_test_model_comparison.csv), [per-class metrics](docs/results/task009_test_per_class_metrics.csv), [Validation vs Test comparison](docs/results/task009_validation_vs_test.csv), and [final report](docs/results/task009_final_test_report.md).
+
+![Task 009 overall Test accuracy and Macro F1](docs/figures/task009_overall_accuracy_macro_f1.png)
+
+Validation-to-Test gaps are small for accuracy and Macro F1 for the three strongest configurations: EfficientNet-B0 improved from 97.09% to 97.27% accuracy and from 84.30% to 86.33% Macro F1; ResNet18 Argmax improved from 97.54% to 97.73% accuracy and from 87.37% to 87.72% Macro F1. These changes do not by themselves establish overfitting. The Test class distribution is highly imbalanced, and the Scratch and Near-full subsets contain only 177 and 15 wafers.
+
+![Task 009 Validation and Test performance](docs/figures/task009_validation_vs_test.png)
+
+On Test, the fixed ResNet threshold reduced Scratch FP from **48 to 16** but increased FN from **36 to 62** relative to Argmax. Scratch precision increased from 74.60% to 87.79%, while recall decreased from 79.66% to 64.97%. The threshold was selected earlier using Validation and was not re-searched on Test.
+
+![Task 009 ResNet18 Argmax and threshold comparison](docs/figures/task009_resnet_argmax_vs_threshold.png)
+
+**Task 009 limitations.** Task 005 previously evaluated CNN Baseline on the Test Dataset. This task did not use Test results to adjust model weights, select a model or search the threshold, but the Test Set should not be described as never-seen completely independent data. Near-full has only 15 Test samples and Scratch has 177. Threshold 0.86 is fixed from the earlier Validation analysis. The five-model comparison is therefore a final held-out evaluation under the existing project protocol, not a new independent dataset study.
+
+### Conclusion
+
+ResNet18 + Argmax gives the highest Test accuracy, Macro F1, Scratch recall and Scratch AP among the five configurations. The fixed 0.86 threshold offers substantially higher Scratch precision and fewer false positives, at the cost of 26 additional missed Scratch wafers. EfficientNet-B0 is competitive and smaller, but its Test Scratch precision and F1 trail ResNet18.
+
+## 10. Repository Structure
 
 ```text
 .
@@ -136,5 +166,6 @@ Loc and `none` recovered 10 and 24 correct predictions respectively. Edge-Loc, E
 | [006](notebooks/06_class_imbalance.ipynb) | Compare loss functions, sampling and augmentation. |
 | [007](notebooks/07_resnet.ipynb) | Compare completed CNN and ResNet18 experiments. |
 | [008](notebooks/08_gradcam.ipynb) | Analyze Scratch errors, compare architectures and evaluate decision rules. |
+| [009](notebooks/09_final_test_evaluation.ipynb) | Evaluate the selected checkpoints on the fixed Test split and compare Argmax with the fixed Scratch threshold. |
 
 Browse the [figures](docs/figures/) and [results](docs/results/) or see the [reproducibility guide](docs/REPRODUCIBILITY.md) for execution order, checkpoints and expected outputs.

@@ -1,0 +1,46 @@
+Model,Class,F1 Score
+CNN Baseline + Argmax,Center,0.9111470113085622
+CNN Baseline + Argmax,Donut,0.7926829268292683
+CNN Baseline + Argmax,Edge-Loc,0.7944162436548223
+CNN Baseline + Argmax,Edge-Ring,0.9758149316508938
+CNN Baseline + Argmax,Loc,0.6727772685609532
+CNN Baseline + Argmax,Random,0.8252788104089219
+CNN Baseline + Argmax,Scratch,0.13
+CNN Baseline + Argmax,Near-full,0.6956521739130435
+CNN Baseline + Argmax,none,0.9866353621094456
+CNN Best + Argmax,Center,0.919732441471572
+CNN Best + Argmax,Donut,0.8735632183908046
+CNN Best + Argmax,Edge-Loc,0.7956551255940258
+CNN Best + Argmax,Edge-Ring,0.9763066202090592
+CNN Best + Argmax,Loc,0.6879227053140097
+CNN Best + Argmax,Random,0.8382352941176471
+CNN Best + Argmax,Scratch,0.44696969696969696
+CNN Best + Argmax,Near-full,0.7027027027027027
+CNN Best + Argmax,none,0.9868210592714411
+ResNet18 Best + Argmax,Center,0.9208400646203554
+ResNet18 Best + Argmax,Donut,0.8343558282208589
+ResNet18 Best + Argmax,Edge-Loc,0.8477531857813548
+ResNet18 Best + Argmax,Edge-Ring,0.9795352063822407
+ResNet18 Best + Argmax,Loc,0.79182156133829
+ResNet18 Best + Argmax,Random,0.8928571428571429
+ResNet18 Best + Argmax,Scratch,0.7704918032786885
+ResNet18 Best + Argmax,Near-full,0.8666666666666667
+ResNet18 Best + Argmax,none,0.990471448294593
+EfficientNet-B0 + Argmax,Center,0.9232067510548523
+EfficientNet-B0 + Argmax,Donut,0.8554913294797688
+EfficientNet-B0 + Argmax,Edge-Loc,0.8171466845277964
+EfficientNet-B0 + Argmax,Edge-Ring,0.9757127771911299
+EfficientNet-B0 + Argmax,Loc,0.7457627118644068
+EfficientNet-B0 + Argmax,Random,0.8905109489051095
+EfficientNet-B0 + Argmax,Scratch,0.6650366748166259
+EfficientNet-B0 + Argmax,Near-full,0.9090909090909091
+EfficientNet-B0 + Argmax,none,0.9881035689293212
+ResNet18 Best + Scratch Threshold 0.86,Center,0.9208400646203554
+ResNet18 Best + Scratch Threshold 0.86,Donut,0.8343558282208589
+ResNet18 Best + Scratch Threshold 0.86,Edge-Loc,0.8487282463186078
+ResNet18 Best + Scratch Threshold 0.86,Edge-Ring,0.9761493259592119
+ResNet18 Best + Scratch Threshold 0.86,Loc,0.7853881278538812
+ResNet18 Best + Scratch Threshold 0.86,Random,0.8928571428571429
+ResNet18 Best + Scratch Threshold 0.86,Scratch,0.7467532467532467
+ResNet18 Best + Scratch Threshold 0.86,Near-full,0.8666666666666667
+ResNet18 Best + Scratch Threshold 0.86,none,0.9905222918410278

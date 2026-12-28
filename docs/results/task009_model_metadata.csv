@@ -1,0 +1,5 @@
+Model,Checkpoint Path,Best Epoch,Number of Parameters,Device,Class Mapping,Checkpoint SHA256
+CNN Best,models\wafer_cnn_augmentation_weighted_sampler.pth,7,1054809,cuda:0,"[""Center"", ""Donut"", ""Edge-Loc"", ""Edge-Ring"", ""Loc"", ""Random"", ""Scratch"", ""Near-full"", ""none""]",e53ac4c734a538fa4ad8cf581106ffbee721d4e4fbbcb2ce11fc0545f13b6440
+EfficientNet-B0,models\wafer_efficientnet_b0_augmentation_weighted_sampler.pth,10,4018789,cuda:0,"[""Center"", ""Donut"", ""Edge-Loc"", ""Edge-Ring"", ""Loc"", ""Random"", ""Scratch"", ""Near-full"", ""none""]",363c68c6ece7157dc7e28d5fdb167b3766cb1f68a6c2dd9b764b5ab916f9ed43
+ResNet18 Best,models\wafer_resnet18_augmentation_weighted_sampler.pth,10,11172873,cuda:0,"[""Center"", ""Donut"", ""Edge-Loc"", ""Edge-Ring"", ""Loc"", ""Random"", ""Scratch"", ""Near-full"", ""none""]",06f8fcc0b26df3afdc56270f8e021e0bbfc6ab8d82f3f710380977bb60b9fdf5
+CNN Baseline,models\wafer_cnn_baseline.pth,6,1054809,cuda:0,"[""Center"", ""Donut"", ""Edge-Loc"", ""Edge-Ring"", ""Loc"", ""Random"", ""Scratch"", ""Near-full"", ""none""]",8fbcf7ce7e9a8efb2edeb41f412617db05c3b1117a8e6017b2f50ff54c2e41d7
